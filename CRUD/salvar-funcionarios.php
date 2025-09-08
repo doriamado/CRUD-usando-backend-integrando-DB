@@ -49,7 +49,6 @@ include_once './include/header.php';
                 echo '<option value="">0 resultados encontrados</option>';
               }
             ?>
-
           </select>
           <button type="submit">Salvar</button>
         </form>
