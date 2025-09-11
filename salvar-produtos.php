@@ -15,7 +15,16 @@ include_once './include/header.php';
           <input type="number" placeholder="Peso (g)">
           <textarea placeholder="Descrição"></textarea>
           <select>
-            <option value="">Categoria</option>
+            <option value="">Categoria
+            <?php
+            $sql = "SELECT Nome FROM categorias";
+            $result = $conn->query($sql);
+            while ($row = mysqli_fetch_assoc($result)) {
+              echo '<option value="">'.$row["Nome"].'</option>';
+            }
+            
+            ?>  
+            </option>
           </select>
           <button type="submit">Salvar</button>
         </form>

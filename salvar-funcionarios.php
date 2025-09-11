@@ -5,7 +5,6 @@ include_once './include/conexao.php';
 include_once './include/header.php';
 ?>
 
-  
   <main>
 
     <div id="funcionarios" class="tela">
@@ -24,19 +23,37 @@ include_once './include/header.php';
           <input type="text" placeholder="RG">
           <select>
             <option value="">Cargo</option>
+            <?php
+              $sql = "SELECT Nome FROM cargos";
+              $result = $conn->query($sql); // uma sintaxe alternativa para "myqli_query".
+              if ($result->num_rows > 0){
+                while ($row = mysqli_fetch_assoc($result)) {
+                  echo '<option value="">'.$row["Nome"].'</option>';
+                } 
+              } else {
+                echo '<option value="">0 resultados encontrados</option>';
+              }
+            ?>
           </select>
           <select>
             <option value="">Setor</option>
+            <?php
+              $sql = "SELECT Nome FROM setor";
+              $result = $conn->query($sql); // uma sintaxe alternativa para "myqli_query".
+              if ($result->num_rows > 0){
+                while ($row = mysqli_fetch_assoc($result)) {
+                  echo '<option value="">'.$row["Nome"].'</option>';
+                } 
+              } else {
+                echo '<option value="">0 resultados encontrados</option>';
+              }
+            ?>
           </select>
           <button type="submit">Salvar</button>
         </form>
       </div>
-
-
-   
   </main>
-
   <?php 
   // include dos arquivox
-  include_once './include/footer.php';
+  include_once './include/footer.php';  
   ?>
