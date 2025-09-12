@@ -34,7 +34,7 @@ include_once './include/header.php';
               <td>Ações</td>
               <td>
                 <a href="salvar-setores.php?id=" class="btn btn-edit">Editar</a>
-                <a href="#" class="btn btn-delete">Excluir</a>
+                <a href="action/setores.php?id='.$row['SetorID'].'&acao=excluir" class="btn btn-delete">Excluir</a>
               </td>
               </tr>';
             }

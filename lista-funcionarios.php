@@ -41,7 +41,7 @@ include_once './include/header.php';
             <td>'.$row["setor"].'</td>
             <td>
               <a href="#" class="btn btn-edit">Editar</a>
-              <a href="#" class="btn btn-delete">Excluir</a>
+              <a href="action/funcionarios.php?id='.$row['FuncionarioID'].'&acao=excluir" class="btn btn-delete">Excluir</a>
             </td>
           </tr>';
           
