@@ -11,9 +11,33 @@ include_once './include/header.php';
           <h2>Cadastro de Produção de Produtos</h2>
           <select>
             <option value="">Funcionário</option>
+            <?php
+            $sql = "SELECT Nome FROM funcionarios";
+            $result = mysqli_query($conn, $sql);
+            while ($row =mysqli_fetch_assoc($result)){
+              echo '<option value ="">'.$row["Nome"].'</option>';
+            }
+            ?>
           </select>
           <select>
-            <option value="">Produto</option>
+            <option value="">Produtos</option>
+            <?php
+            $sql = "SELECT Nome FROM produtos";
+            $result = $conn->query($sql);
+            while ($row =mysqli_fetch_assoc($result)){
+              echo '<option value ="">'.$row["Nome"].'</option>';
+            }
+            ?>
+          </select>
+          <select>
+            <option value="">Clientes</option>
+            <?php
+            $sql = "SELECT Nome FROM clientes";
+            $result = $conn->query($sql);
+            while ($row =mysqli_fetch_assoc($result)){
+              echo '<option value ="">'.$row["Nome"].'</option>';
+            }
+            ?>
           </select>
           <label for="">Data da entrega</label>
           <input type="date" placeholder="Data da Entrega">
