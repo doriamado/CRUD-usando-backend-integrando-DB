@@ -22,16 +22,12 @@ include_once './include/header.php';
             while ($row = mysqli_fetch_assoc($result)) {
               echo '<option value="">'.$row["Nome"].'</option>';
             }
-            
             ?>  
             </option>
           </select>
           <button type="submit">Salvar</button>
         </form>
       </div>
-
-
-   
   </main>
 
   <?php 
